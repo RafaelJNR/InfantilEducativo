@@ -1,0 +1,271 @@
+:root {
+  /* Colores de Fondo y Base */
+  --bg-principal: #42a4fa; /* Azul nube muy claro */
+  --bg-tarjeta: #a3d3fd; /* Blanco puro para contraste */
+
+  /* Colores de Navegación */
+  --nav-bg: #1b8bc0;
+  --nav-sombra: rgba(0, 0, 0, 0.1);
+
+  /* Paleta Matemática (Amarillos/Naranjas) */
+  --color-mates-primario: #d1a806; /* Amarillo sol */
+  --color-mates-secundario: #ff914d; /* Naranja vibrante */
+  --color-mates-sombra: #cc743d;
+
+  /* Paleta Lengua (Verdes/Azules) */
+  --color-lengua-primario: #7ed957; /* Verde manzana */
+  --color-lengua-secundario: #49b675; /* Verde bosque suave */
+  --color-lengua-sombra: #3a8f5c;
+
+  /* Colores de Acento y Feedback */
+  --color-error: #ff6b6b; /* Rojo pastel */
+  --color-igual: #49b675; /* Personalizado */
+  --color-texto: #4a4a4a; /* Gris oscuro (mejor que negro puro) */
+  --color-blanco-puro: #ffffff;
+
+  /* Fuentes y Bordes */
+  --fuente-infantil: "Quicksand", "Comic Sans MS", sans-serif;
+  --radio-grande: 30px;
+  --radio-boton: 50px;
+
+  /* Colores Oficiales Regletas Cuisenaire */
+  --regleta-1: #ffffff; /* Blanco */
+  --regleta-2: #e52e2d; /* Rojo */
+  --regleta-3: #92c947; /* Verde claro */
+  --regleta-4: #e93e91; /* Rosa */
+  --regleta-5: #ffde00; /* Amarillo */
+  --regleta-6: #00a651; /* Verde oscuro */
+  --regleta-7: #000000; /* Negro */
+  --regleta-8: #8e562e; /* Marrón */
+  --regleta-9: #3e54a3; /* Azul */
+  --regleta-10: #f68d2e; /* Naranja */
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-infantil);
+  background-color: var(--bg-principal);
+  color: var(--color-texto);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--nav-bg);
+  display: flex;
+  justify-content: space-around;
+  padding: 15px;
+  box-shadow: 0 4px 10px var(--nav-sombra);
+}
+
+.btn-nav {
+  border: none;
+  background-color: #f0f0f0;
+  padding: 12px 25px;
+  border-radius: var(--radio-boton);
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--nav-sombra);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-nav:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 black;
+}
+
+/* Colores específicos para botones activos */
+.btn-nav-mates:hover {
+  background-color: var(--color-mates-primario);
+}
+
+.btn-nav-lengua:hover {
+  background-color: var(--color-lengua-primario);
+}
+
+/* Áreas de Contenido */
+.area-aprendizaje {
+  padding: 5px;
+  text-align: center;
+}
+
+/* Botones de Acción (Estilo "Burbuja") */
+.btn-accion {
+  background-color: var(--color-mates-secundario);
+  color: var(--color-blanco-puro);
+  border: none;
+  padding: 18px 35px;
+  margin: 15px;
+  border-radius: var(--radio-boton);
+  font-size: 1.3rem;
+  font-family: var(--fuente-infantil);
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--color-mates-sombra);
+  transition: all 0.1s;
+}
+
+.btn-accion:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--color-mates-sombra);
+}
+
+/* Display de resultados */
+.display-infantil {
+  background-color: var(--color-blanco-puro);
+  border: 5px solid var(--color-mates-primario);
+  border-radius: var(--radio-grande);
+  font-size: 1.5rem;
+  padding: 10px;
+  margin: 10px auto;
+  width: fit-content;
+  min-width: 150px;
+  height: 30px;
+}
+
+.input-data {
+  font-size: 2rem;
+  border: 3px solid var(--color-lengua-primario);
+  border-radius: var(--radio-grande);
+  width: 200px;
+  height: 50px;
+  text-align: center;
+  padding: 18px 35px;
+  margin: 15px;
+}
+
+/* Estilo para los nodos del árbol */
+#escenario-mates {
+  position: relative;
+  height: 400px; /* Espacio para que el árbol crezca */
+  margin-top: 10px;
+}
+
+.teclado-infantil {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 300px;
+  margin: 0 auto 20px;
+}
+
+.btn-num {
+  background-color: var(--color-blanco-puro);
+  border: 3px solid var(--color-mates-primario);
+  border-radius: 15px;
+  padding: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--color-mates-primario);
+  transition: all 0.1s;
+}
+
+.btn-num:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-mates-primario);
+}
+
+.btn-igual {
+  background-color: var(--color-igual);
+  border-color: var(--color-exito);
+  color: white;
+}
+
+.btn-borrar {
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+  color: white;
+}
+
+.btn-op {
+  background-color: var(--color-lengua-primario);
+  border-color: var(--color-lengua-sombra);
+  color: white;
+}
+
+/* Contenedor que agrupa ambas filas */
+.contenedor-regletas-trabajo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px; /* Espacio entre la suma y el resultado */
+  margin-top: 30px;
+}
+
+/* Fila de regletas para la suma */
+.fila-regletas {
+  display: flex;
+  justify-content: flex-start; /* Alineadas a la izquierda para comparar */
+  align-items: center;
+  min-height: 40px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  width: fit-content; /* Se ajusta al largo de las regletas */
+  max-width: 500px;
+}
+
+/* Fila inferior para el resultado */
+.fila-inferior {
+  border-top: 2px dashed var(--color-mates-secundario);
+  padding-top: 15px;
+}
+
+/* Estilo base para las regletas */
+.regleta {
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2), 2px 2px 5px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* --- MEDIA QUERIES --- */
+
+/* Tablets */
+@media (max-width: 1024px) {
+    :root{
+    --u-regleta: 22px;
+    }
+
+    .fila-regletas {
+  max-width: 300px;
+}
+}
+
+/* Móviles */
+@media (max-width: 600px) {
+  :root {
+    --u-regleta: 18px; /* Ajuste para que 10+10 quepa en pantalla móvil */
+  }
+
+  .btn-nav {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
+
+  .teclado-infantil {
+    max-width: 260px;
+  }
+
+  .btn-num {
+    padding: 10px 5px;
+    font-size: 1.2rem;
+  }
+
+  .display-infantil {
+    font-size: 1.2rem;
+    min-width: 120px;
+  }
+
+  .regleta {
+    height: 30px;
+    font-size: 0.8rem;
+  }
+  .fila-regletas {
+  max-width: 150px;
+}
+}
