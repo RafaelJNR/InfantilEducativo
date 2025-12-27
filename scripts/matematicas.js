@@ -19,12 +19,12 @@ let permitirAcumulativo = false;
 
 function presionarNumero(num) {
     if (numeros.length >= 4 && numeroActual === "") {
-        hablarNumero("¡Ya hay cuatro números!");
+        hablar("¡Ya hay cuatro números!");
         return;
     }
     numeroActual += num;
     actualizarDisplay();
-    hablarNumero(num);
+    hablar(num);
 }
 
 function seleccionarOperacion(op) {
@@ -37,7 +37,7 @@ function seleccionarOperacion(op) {
     
     if (numeros.length < 4) {
         operaciones.push(op);
-        hablarNumero(op === '+' ? 'más' : 'menos');
+        hablar(op === '+' ? 'más' : 'menos');
     }
     actualizarDisplay();
 }
@@ -83,7 +83,7 @@ function resolverOperacion() {
     }
 
     if (resultado < 0) {
-        hablarNumero("¡Uy! No podemos quitar tanto.");
+        hablar("¡Uy! No podemos quitar tanto.");
         permitirAcumulativo = false;
         return;
     }
@@ -176,17 +176,17 @@ function limpiarMates() {
     ramasArbol.forEach(l => { try { l.remove(); } catch (e) {} });
     ramasArbol = [];
 
-    hablarNumero("Limpiamos todo");
+    hablar("Limpiamos todo");
 }
 
 /**
  * Función centralizada para la locución de datos sueltos
  */
-function hablarNumero(data) {
+function hablar(data) {
     const voz = new SpeechSynthesisUtterance(data.toString());
     voz.lang = 'es-ES';
     voz.rate = 0.8;
-    voz.pitch = 1.2; // Un toque ligeramente más agudo/infantil
+    voz.pitch = 1.5; // Un toque ligeramente más agudo/infantil
     window.speechSynthesis.speak(voz);
 }
 
@@ -280,7 +280,7 @@ function mostrarAnimacionArbol(n1, n2, res) {
         opacity: [0, 1],
         duration: 1000,
         begin: () => {
-            // Hablar mientras aparece la comprobación
+            // hablar mientras aparece la comprobación
             hablarResultadoCompleto(n1, n2, res);
         }
     });

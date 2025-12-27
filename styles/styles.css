@@ -1,10 +1,10 @@
 :root {
   /* Colores de Fondo y Base */
-  --bg-principal: #42a4fa; /* Azul nube muy claro */
+  --bg-principal: #5ab1fd; /* Azul nube muy claro */
   --bg-tarjeta: #a3d3fd; /* Blanco puro para contraste */
 
   /* Colores de Navegación */
-  --nav-bg: #1b8bc0;
+  --nav-bg: #19a5e6;
   --nav-sombra: rgba(0, 0, 0, 0.1);
 
   /* Paleta Matemática (Amarillos/Naranjas) */
@@ -129,11 +129,12 @@ body {
   font-size: 2rem;
   border: 3px solid var(--color-lengua-primario);
   border-radius: var(--radio-grande);
-  width: 200px;
   height: 50px;
+  width: 350px;
   text-align: center;
   padding: 18px 35px;
   margin: 15px;
+
 }
 
 /* Estilo para los nodos del árbol */
@@ -223,6 +224,18 @@ body {
   overflow: hidden;
 }
 
+#contenedor-deletreo {
+    flex-wrap: wrap; /* Para que las palabras largas bajen de línea en móvil */
+    padding: 10px;
+}
+
+#contenedor-deletreo .display-infantil {
+    min-width: 40px;
+    height: 40px;
+    font-size: 1.8rem;
+    border-color: var(--color-lengua-primario);
+}
+
 /* --- MEDIA QUERIES --- */
 
 /* Tablets */
@@ -267,5 +280,17 @@ body {
   }
   .fila-regletas {
   max-width: 150px;
+}
+
+.input-data {
+  font-size: 2rem;
+  border: 3px solid var(--color-lengua-primario);
+  border-radius: var(--radio-grande);
+  height: 50px;
+  width: 150px;
+  text-align: center;
+  padding: 18px 35px;
+  margin: 15px;
+
 }
 }

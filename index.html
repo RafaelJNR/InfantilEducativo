@@ -20,46 +20,107 @@
 
     <main id="contenedor-principal">
       <section id="sec-mates" class="area-aprendizaje">
-    <h1>Super Calculadora de Regletas</h1>
-    
-    <div class="display-infantil" id="resultado-arbol" style="min-width: 250px;">?</div>
+        <h1>Super Calculadora de Regletas</h1>
 
-    <div class="teclado-infantil">
-        <button class="btn-num" onclick="presionarNumero(7)">7</button>
-        <button class="btn-num" onclick="presionarNumero(8)">8</button>
-        <button class="btn-num" onclick="presionarNumero(9)">9</button>
-        
-        <button class="btn-num" onclick="presionarNumero(4)">4</button>
-        <button class="btn-num" onclick="presionarNumero(5)">5</button>
-        <button class="btn-num" onclick="presionarNumero(6)">6</button>
-        
-        <button class="btn-num" onclick="presionarNumero(1)">1</button>
-        <button class="btn-num" onclick="presionarNumero(2)">2</button>
-        <button class="btn-num" onclick="presionarNumero(3)">3</button>
-
-        <button class="btn-num btn-op" onclick="seleccionarOperacion('+')">+</button>
-        <button class="btn-num" onclick="presionarNumero(0)">0</button>
-        <button class="btn-num btn-op" onclick="seleccionarOperacion('-')">-</button>
-        
-        <button class="btn-num btn-borrar" onclick="limpiarMates()">🗑️</button>
-        <button class="btn-num btn-igual" style="grid-column: span 2;" onclick="resolverOperacion()">=</button>
-    </div>
-
-    <div id="escenario-mates">
+        <div
+          class="display-infantil"
+          id="resultado-arbol"
+          style="min-width: 250px"
+        >
+          ?
         </div>
-</section>
+
+        <div class="teclado-infantil">
+          <button class="btn-num" onclick="presionarNumero(7)">7</button>
+          <button class="btn-num" onclick="presionarNumero(8)">8</button>
+          <button class="btn-num" onclick="presionarNumero(9)">9</button>
+
+          <button class="btn-num" onclick="presionarNumero(4)">4</button>
+          <button class="btn-num" onclick="presionarNumero(5)">5</button>
+          <button class="btn-num" onclick="presionarNumero(6)">6</button>
+
+          <button class="btn-num" onclick="presionarNumero(1)">1</button>
+          <button class="btn-num" onclick="presionarNumero(2)">2</button>
+          <button class="btn-num" onclick="presionarNumero(3)">3</button>
+
+          <button class="btn-num btn-op" onclick="seleccionarOperacion('+')">
+            +
+          </button>
+          <button class="btn-num" onclick="presionarNumero(0)">0</button>
+          <button class="btn-num btn-op" onclick="seleccionarOperacion('-')">
+            -
+          </button>
+
+          <button class="btn-num btn-borrar" onclick="limpiarMates()">
+            🗑️
+          </button>
+          <button
+            class="btn-num btn-igual"
+            style="grid-column: span 2"
+            onclick="resolverOperacion()"
+          >
+            =
+          </button>
+        </div>
+
+        <div id="escenario-mates"></div>
+      </section>
 
       <section id="sec-lengua" class="area-aprendizaje" style="display: none">
         <h1>Fábrica de Palabras</h1>
         <div id="escenario-lengua">
-          <p>¡Escribe algo y escucha!</p>
-          <input
-            type="text"
-            id="input-palabra"
-            class="input-data"
-            placeholder="Escribe aquí..."
-          />
-          <button class="btn-accion" onclick="hablarPalabra()">¡Hablar!</button>
+          
+          <p>¡Dime una palabra o escríbela!</p>
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              gap: 10px;
+            "
+          >
+            <input
+              type="text"
+              id="input-palabra"
+              class="input-data"
+              placeholder="Escribe aquí..."
+            />
+            <button
+              id="btn-micro"
+              class="btn-num"
+              onclick="escucharVoz()"
+              style="padding: 10px; font-size: 1.5rem"
+            >
+              🎤
+            </button>
+          </div>
+
+          <div style="margin-top: 20px">
+            <button class="btn-accion" onclick="hablarPalabra()">
+              ¡Hablar!
+            </button>
+            <button
+              class="btn-accion"
+              onclick="deletrearPalabra()"
+              style="
+                background-color: var(--color-lengua-primario);
+                box-shadow: 0 6px 0 var(--color-lengua-sombra);
+              "
+            >
+              🔤 Deletrear
+            </button>
+          </div>
+
+          <div
+            id="contenedor-deletreo"
+            style="
+              display: flex;
+              justify-content: center;
+              gap: 10px;
+              margin-top: 30px;
+              min-height: 60px;
+            "
+          ></div>
         </div>
       </section>
     </main>
